@@ -23,8 +23,25 @@
 //   errorText.textContent = message;
 // };
 
-
-
-
 import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
+
+const galleryList = document.querySelector('.gallery');
+
+const lightbox = GLightbox();
+
+export const createGallery = (images) => {
+    const markup = images.map(
+      image => `<li>
+    <a href="${image.largeImageURL}">
+      <img src="${image.webformatURL}" alt="${image.tags}">
+    </a>
+  </li>`
+    ).join('');
+
+    galleryList.insertAdjacentHTML('beforeend', markup);
+
+lightbox.reload();
+
+}
+        

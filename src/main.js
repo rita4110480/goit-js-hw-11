@@ -3,11 +3,14 @@
 import iziToast from "izitoast";
 import "izitoast/dist/css/iziToast.min.css";
 import { getImagesByQuery } from './js/pixabay-api.js';
+import { createGallery } from "./js/render-function.js";
 
-const submitBtn = document.querySelector('.submit-btn');
+const submitForm = document.querySelector('.form');
 
-submitBtn.addEventListener('click', () => {
+submitForm.addEventListener('submit', (event) => {
+    event.preventDefault();
     getImagesByQuery('cat').then((data) => console.log(data));
+    createGallery(data.data.hits);
 });
 
 
