@@ -1,22 +1,48 @@
-// У файлі main.js напиши всю логіку роботи застосунку. Виклики нотифікацій iziToast та всі перевірки на довжину масиву в отриманій відповіді роби саме в цьому файлі. Імпортуй у нього функції з файлів pixabay-api.js та render-functions.js і викликай їх у відповідний момент.
-
 import iziToast from "izitoast";
 import "izitoast/dist/css/iziToast.min.css";
+
 import { getImagesByQuery } from './js/pixabay-api.js';
-import { createGallery } from "./js/render-function.js";
+import {
+    createGallery,
+    showLoader,
+    hideLoader,
+} from './js/render-function.js';
 
-const submitForm = document.querySelector('.form');
 
-submitForm.addEventListener('submit', (event) => {
+
+const form = document.querySelector('.form');
+const input = form.elements['search-text'];
+
+form.addEventListener('submit', (event) => {
     event.preventDefault();
-    getImagesByQuery('cat').then((data) => console.log(data));
-    createGallery(data.data.hits);
+    const query = input.value.trim();
+
+    if (!query) {
+        return;
+    }
+   
+    showLoader();
+
+
+    getImagesByQuery(query)
+        .then((data) => {
+            if (data.hits.length === 0) {
+                iziToast.error({ message: 'Sorry, there are no images matching your search query. Please try again!' });
+                return;
+            }
+             createGallery(data.hits);
+       
+    console.log(data);
+        })
+        .cath(() => {
+            iziToast.error({ massage: 'Samething went wrong. Please try again later.' });
+        })
+        .finally(() => {
+            hideLoader();
+        });
 });
 
 
 
 
-// import { renderProducts, showError } from './render-functions';
-//     .then(response => renderProducts(response.data.products))
-//     .catch(() => showError('Could not load products. Try again later.'));
-// });
+
