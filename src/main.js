@@ -6,7 +6,7 @@ import {
     createGallery,
     showLoader,
     hideLoader,
-} from './js/render-function.js';
+} from './js/render-functions.js';
 
 
 
