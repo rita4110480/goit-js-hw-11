@@ -34,7 +34,7 @@ form.addEventListener('submit', (event) => {
        
     console.log(data);
         })
-        .cath(() => {
+        .catch(() => {
             iziToast.error({ massage: 'Samething went wrong. Please try again later.' });
         })
         .finally(() => {
