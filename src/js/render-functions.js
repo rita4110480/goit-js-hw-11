@@ -2,16 +2,20 @@ import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
 
 const galleryList = document.querySelector('.gallery');
+const loader = document.querySelector('.loader');
 
-const lightbox = GLightbox();
+const lightbox = GLightbox({
+  selector: '.gallery-link',
+  loop: true,
+});
 
 export const createGallery = (images) => {
     clearGallery();
     const markup = images
       .map(
         image => `<li class="gallery-item">
-    <a href="${image.webformatURL}">
-      <img src="${image.largeImageURL}" alt="${image.tags}">
+    <a class='gallery-link' href="${image.largeImageURL}" data-description="${image.tags}">
+      <img src="${image.webformatURL}" alt="${image.tags}">
     </a>
     <div class="info">
   <div class="info-item">
@@ -38,20 +42,18 @@ export const createGallery = (images) => {
     galleryList.insertAdjacentHTML('beforeend', markup);
   
     lightbox.reload();
-    console.log(markup);
-
-};
+  };
     
-    export const clearGallery = () => {
+export function clearGallery() {
         galleryList.innerHTML = '';
     };
 
     export const showLoader = () => {
-        document.querySelector('.loader').classList.add('is-visible');
+    loader.classList.add('is-visible');
     };
 
     export const hideLoader = () => {
-        document.querySelector('.loader').classList.remove('is-visible');
+    loader.classList.remove('is-visible');
     
 
     }

@@ -4,6 +4,7 @@ import "izitoast/dist/css/iziToast.min.css";
 import { getImagesByQuery } from './js/pixabay-api.js';
 import {
     createGallery,
+    clearGallery,
     showLoader,
     hideLoader,
 } from './js/render-functions.js';
@@ -20,7 +21,7 @@ form.addEventListener('submit', (event) => {
     if (!query) {
         return;
     }
-   
+    clearGallery();
     showLoader();
 
 
@@ -35,7 +36,7 @@ form.addEventListener('submit', (event) => {
     console.log(data);
         })
         .catch(() => {
-            iziToast.error({ massage: 'Samething went wrong. Please try again later.' });
+            iziToast.error({ message: 'Samething went wrong. Please try again later.' });
         })
         .finally(() => {
             hideLoader();
